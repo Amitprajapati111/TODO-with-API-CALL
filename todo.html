@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+            padding: 40px 16px;
+        }
+
+        body > div:first-of-type {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        #todoInput {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        #todoInput:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        #createButton {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: #4f46e5;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        #createButton:hover {
+            background: #4338ca;
+        }
+
+        body > div:last-of-type {
+            width: 100%;
+            max-width: 520px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 10px 16px;
+        }
+
+        #todoContainer {
+            list-style: none;
+        }
+
+        #todoContainer li {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.2s ease;
+            word-break: break-word;
+        }
+
+        #todoContainer li:hover {
+            background: #f36f5e;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <input id="todoInput" type="text" placeholder="Enter Your Task Here" />
+        <button id="createButton">Create</button>
+    </div>
+    
+    <div>
+        <ul id="todoContainer">
+        </ul>
+    </div>
+
+    <script>
+        const createButtonRef = document.getElementById('createButton');
+        const todoInputRef = document.getElementById('todoInput');
+        const todoContainerRef = document.getElementById('todoContainer');
+
+        (async ()=>{
+            fetch('https://api.freeapi.app/api/v1/public/quotes', {
+                method: 'GET',
+            })
+            .then((response) => response.json())  //JSON => Object
+            .then((data) => {
+                for(const obj of data.data.data) {
+                    const li = document.createElement('li');
+                    li.innerText = obj.content;
+                    todoContainerRef.appendChild(li);
+                }
+            });
+
+        })();
+    
+
+        createButtonRef.addEventListener('click', function() {
+            const value = todoInputRef.value;
+            console.log(value);
+
+            const li = document.createElement('li'); // <li></li>
+            li.innerText = value; // <li>value</li>
+
+            li.addEventListener('click', function() {
+                li.remove();
+            });
+
+
+            todoContainerRef.appendChild(li);
+            todoInputRef.value = ""; // Clear the input field after adding the task
+        });
+       
+    </script>
+</body>
+</html>
